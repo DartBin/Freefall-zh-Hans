@@ -1,0 +1,31 @@
+# Freefall Simplified Chinese Localization Pack
+
+> Simplified Chinese (zh-Hans) localization patch and translation sources for
+> https://github.com/walidboulanouar/freefall (target: v0.2.0 / commit 027b9aa).
+
+## Quick start
+
+1. Clone upstream Freefall and checkout `027b9aa` (or `v0.2.0`).
+2. Apply `freefall-zh-Hans.patch` with `git apply`.
+3. Run `make app` and open `app/build/Freefall.app`.
+
+Helper: `./apply-zh-hans.sh /path/to/freefall`.
+
+## Key files
+
+- `freefall-zh-Hans.patch` — complete patch (56 files), applies cleanly to upstream 027b9aa.
+- `AGENTS.md` — instructions for AI coding agents (rules, file map, verification, update process).
+- `汉化说明.md` — full Chinese usage/maintenance/rollback guide.
+- `source/scripts/zh_hans.py` — source of truth for all UI translations; run it to generate `.strings`.
+- `source/app/Resources/zh-Hans.lproj/Localizable.strings` — generated SwiftUI/AppKit table.
+- `source/app/Resources/zh-Hans.lproj/InfoPlist.strings` — generated macOS permission strings.
+- `source/app/Sources/FreefallCore/L10n.swift` — Swift `L()` helper.
+- `source/src/freefall/i18n.py` — Python brain localization (`FREEFALL_UI_LANG` / `session.create.ui_lang`).
+
+## Rules for AI editors
+
+- Never translate protocol fields, error codes, model command keywords, env var names, or brand names.
+- Preserve all printf placeholders (`%@`, `%d`, `%ld`, `%.1f`, `%1$@`, `%%`) exactly.
+- Edit `scripts/zh_hans.py`, regenerate with `python3 scripts/zh_hans.py`; do not hand-edit `.strings`.
+- Keep tests English by default: `L10n.isEnabled` and Python `is_zh()` must stay off unless the app or `FREEFALL_UI_LANG=zh*` opts in.
+- Verify with `.venv/bin/python -m pytest -q` and `app/scripts/test.sh` in the Freefall repo.
